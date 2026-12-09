@@ -10,25 +10,22 @@ public class LoginPage {
     private WebDriver driver;
     private WebDriverWait wait;
 
-    // Locators
     private By usernameInput = By.id("user-name");
     private By passwordInput = By.id("password");
     private By loginButton = By.id("login-button");
     private By errorMessage = By.cssSelector("h3[data-test='error']");
 
-    // Constructor
     public LoginPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    // Page Actions
     public void enterUsername(String username) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(usernameInput)).sendKeys(username);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(passwordInput).sendKeys(password);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput)).sendKeys(password);
     }
 
     public void clickLogin() {

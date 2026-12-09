@@ -1,27 +1,22 @@
 package stepdefinitions;
 
-import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import pages.LoginPage;
 import pages.ProductsPage;
+import utils.DriverManager;
 
 public class LoginSteps {
-    WebDriver driver;
-    LoginPage loginPage;
-    ProductsPage productsPage;
+    WebDriver driver = DriverManager.getDriver();
+    LoginPage loginPage = new LoginPage(driver);
+    ProductsPage productsPage = new ProductsPage(driver);
 
     @Given("the user is on the SauceDemo login page")
     public void the_user_is_on_the_sauce_demo_login_page() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
         driver.get("https://saucedemo.com");
-        loginPage = new LoginPage(driver);
-        productsPage = new ProductsPage(driver);
     }
 
     @When("the user logs in with username {string} and password {string}")
@@ -39,12 +34,5 @@ public class LoginSteps {
         String actualMessage = loginPage.getErrorMessage();
         Assert.assertTrue(actualMessage.contains(expectedMessage),
                 "Expected error message to contain: " + expectedMessage + " but got: " + actualMessage);
-    }
-
-    @After
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
     }
 }
